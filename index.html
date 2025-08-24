@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excellence ITI - Technical Education Excellence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1557e7;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --text-color: #1f2937;
+            --bg-color: #ffffff;
+            --card-bg: #f8fafc;
+            --border-color: #e5e7eb;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --text-color: #f9fafb;
+            --bg-color: #111827;
+            --card-bg: #1f2937;
+            --border-color: #374151;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .preloader.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(17, 24, 39, 0.95);
+        }
+
+        .header-top {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-info {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .header-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .datetime {
+            font-weight: 500;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="white" opacity="0.1"><polygon points="1000,100 1000,0 0,100"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .section-header p {
+            font-size: 1.1em;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Stats Counter */
+        .stats {
+            background: var(--primary-color);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Trades Section */
+        .trades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .trade-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .trade-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+       
+
+        .trade-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        /* Faculty Section */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .faculty-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .faculty-avatar img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;   /* makes image circular */
+    object-fit: cover;    /* keeps face centered */
+    border: 3px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+
+        /* Principal & CEO Section */
+        .leadership {
+            background: var(--card-bg);
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+
+        .leader-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .leader-card {
+            background: var(--card-bg);
+        }
+
+        .leader-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 4em;
+        }
+
+           /* Gallery Section */
+		
+		  /* Gallery grid layout */
+		 
+
+           .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* responsive grid */
+            gap: 15px;
+            }
+
+            /* Gallery images */
+           .gallery-item img {
+            width: 100%;              /* make image fill its box */
+            height: 200px;            /* fixed height */
+            object-fit: cover;        /* crop neatly instead of stretching */
+             border-radius: 10px;      /* rounded corners */
+              box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* optional shadow */
+               transition: transform 0.3s ease;
+            }
+
+          /* Hover effect */
+         .gallery-item img:hover {
+          transform: scale(1.05);
+           }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--card-bg);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-item {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            display: none;
+            border: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .testimonial-item {
+            background: var(--card-bg);
+        }
+
+        .testimonial-item.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial-text {
+            font-size: 1.2em;
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--text-color);
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--primary-color);
+        }
+
+        /* News & Events */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .news-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-date {
+            color: var(--primary-color);
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        /* Placement Section */
+        .placement {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .placement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .placement-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+       .placement-logo img {
+  max-width: 100px;
+  max-height: 60px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        [data-theme="dark"] footer {
+            background: #000;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            text-align: center;
+            color: #ccc;
+        }
+
+        /* Fixed Elements */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5em;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-color);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .nav-menu.active {
+                transform: translateX(0);
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .header-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                bottom: 80px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+            }
+
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 120px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .trades-grid,
+            .faculty-grid,
+            .news-grid,
+            .placement-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="header-content">
+                <div class="header-info">
+                    <span><i class="fas fa-clock"></i> <span class="datetime" id="datetime"></span></span>
+                    <span><i class="fas fa-phone"></i> +91-7020769615</span>
+                    <span><i class="fas fa-envelope"></i> info@excellenceiti.edu.in</span>
+					<span><i class="fas fa-envelope"></i> Affiliated with NCVT New Delhi - PR27001022/DVET 3079​</span>
+                </div>
+                
+            </div>
+        </div>
+        <nav class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Swami Hariharanand ITI</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#trades">Trades</a></li>
+                <li><a href="#faculty">Faculty</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#placement">Placement</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Swami Hariharanand ITI Excellence in Technical Education</h1>
+            <p>Empowering students with practical skills and knowledge for a successful career in industrial trades</p>
+            <div class="cta-buttons">
+                <a href="#trades" class="btn btn-primary">
+                    <i class="fas fa-tools"></i> Explore Trades
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-phone"></i> Contact Us
+                </a>
+				
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number" data-count="1500">0</span>
+                    <div class="stat-label">Students Graduated</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number" data-count="10">0</span>
+                    <div class="stat-label">Years of Excellence</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number" data-count="99.9">0</span>
+                    <div class="stat-label">% Placement Rate</div>
+                </div>
+                <div class="stat-item animate-on-scroll">
+                    <span class="stat-number" data-count="30">0</span>
+                    <div class="stat-label">Industry Partners</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Trades Section -->
+<section class="section" id="trades">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <h2>Our Trade Programs</h2>
+      <p>Choose from our comprehensive range of technical trades designed to meet industry standards</p>
+    </div>
+    <div class="trades-grid">
+
+      <!-- Diesel Mechanic -->
+      <div class="trade-card animate-on-scroll">
+        <div class="trade-icon">
+          <img src="DME.png" alt="Diesel Mechanic" style="width:120px; height:100px; object-fit:contain;">
+        </div>
+        <h3>Diesel Mechanic (DME)<br>1 Year</h3>
+        <p>02 Diesel Mechanic Engine (DME) (1 year) Scope of Syllabus Employment Opportunities Hand and Power Tools, Measuring Tools, Cutting Tools and Fastener, Basic Electrical Concepts, Introduction to Hydraulics & Pneumatics, Classification of Vehicles, Introduction to Two Stroke and Four Stroke Engine, Components of Petrol and Diesel Engine, Lubrication System, Intake and Exhaust System, Fuel System, Marine and Stationary Engine, Emission Control System And Trouble Shooting in a Vehicle.</p>
+      </div>
+
+      <!-- Electrician -->
+      <div class="trade-card animate-on-scroll">
+        <div class="trade-icon">
+          <img src="ET.png" alt="Electrician" style="width:90px; height:100px; object-fit:contain;">
+        </div>
+        <h3>Electrician (ET)<br>2 Year</h3>
+        <p>basic electricity, electrical circuits, battery, generator, motor, transformer, alternator, winding, machine control panel, domestic appliances, power generation, power transmission, power distribution, basic computer practice, as well as all types of wiring - conduit, concealed, casing, capping, clit, etc...</p>
+      </div>
+
+      <!-- COPA -->
+      <div class="trade-card animate-on-scroll">
+        <div class="trade-icon">
+          <img src="COPA.png" alt="COPA" style="width:70px; height:100px; object-fit:contain;">
+        </div>
+        <h3>Computer Operator & Program Assist (COPA)<br>1 Year</h3>
+        <p>basic electricity, electrical circuits, battery, generator, motor, transformer, alternator, winding, machine control panel, domestic appliances, power generation, power transmission, power distribution, basic computer practice...</p>
+      </div>
+
+      <!-- PMKVY -->
+      <div class="trade-card animate-on-scroll">
+        <div class="trade-icon">
+          <img src="PMKVY.png" alt="PMKVY" style="width:70px; height:100px; object-fit:contain;">
+        </div>
+        <h3>PMKVY</h3>
+        <p>Pradhan Mantri Kaushal Vikas Yojana (PMKVY) is a flagship scheme of the Ministry of Skill Development & Entrepreneurship (MSDE) in India, launched in 2015...</p>
+      </div>
+
+      <!-- Angira -->
+      <div class="trade-card animate-on-scroll">
+        <div class="trade-icon">
+          <img src="ANGIRA.png" alt="Angira" style="width:100px; height:100px; object-fit:contain;">
+        </div>
+        <h3>Angira</h3>
+        <p>The course covers a wide range of topics, including basic hardware knowledge, operating systems (especially Windows), Microsoft Office applications...</p>
+      </div>
+
+      <!-- Coming Soon -->
+      <div class="trade-card animate-on-scroll">
+        <div class="trade-icon">
+          <img src="EV.png" alt="Electric Vehicle Training" style="width:100px; height:100px; object-fit:contain;">
+        </div>
+        <h3>Coming Soon</h3>
+        <p>Electric Vehicle Training Program</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    <!-- Faculty Section -->
+<section class="section" id="faculty">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <h2>Expert Faculty</h2>
+            <p>Learn from experienced professionals who bring real-world expertise to the classroom</p>
+        </div>
+        <div class="faculty-grid">
+            
+            <div class="faculty-card animate-on-scroll">
+                <div class="faculty-avatar">
+                    <img src="peter.png" alt="Mr. Peter">
+                </div>
+                <h3>Mr. Peter</h3>
+                <p><strong>Diesel Mechanic Instructor</strong></p>
+                <p>15+ years of automotive industry experience. Expert in modern diagnostic tools and hybrid vehicle technology.</p>
+            </div>
+			
+            <div class="faculty-card animate-on-scroll">
+                <div class="faculty-avatar">
+                    <img src="pratik.png" alt="Mr. Salger">
+                </div>
+                <h3>Mr. Pratik</h3>
+                <p><strong>COPA Instructor</strong></p>
+                <p>Certified welding inspector with expertise in underwater welding and structural fabrication techniques.</p>
+            </div>
+			<div class="faculty-card animate-on-scroll">
+                <div class="faculty-avatar">
+                    <img src="rajshree.png" alt="Mr. Salger">
+                </div>
+                <h3>Ms Salagr</h3>
+                <p><strong>COPA Instructor</strong></p>
+                <p>Certified welding inspector with expertise in underwater welding and structural fabrication techniques.</p>
+            </div>
+			<div class="faculty-card animate-on-scroll">
+                <div class="faculty-avatar">
+                    <img src="sanket.png" alt="Mr.Snaket">
+                </div>
+                <h3>Mr. Sanket</h3>
+                <p><strong>Elcetration</strong></p>
+                <p>Certified welding inspector with expertise in underwater welding and structural fabrication techniques.</p>
+            </div>
+			<div class="faculty-card animate-on-scroll">
+                <div class="faculty-avatar">
+                    <img src="neha.png" alt="Mr.Neha">
+                </div>
+                <h3>Mrs. Neha</h3>
+                <p><strong>Electration</strong></p>
+                <p>Certified welding inspector with expertise in underwater welding and structural fabrication techniques.</p>
+            </div>
+			<div class="faculty-card animate-on-scroll">
+                <div class="faculty-avatar">
+                    <img src="ashish.png" alt="Mr. ashish">
+                </div>
+                <h3>Mr.ashish</h3>
+                <p><strong>Admin</strong></p>
+                <p>Certified welding inspector with expertise in underwater welding and structural fabrication techniques.</p>
+            </div>
+
+
+
+
+
+
+        </div>
+    </div>
+</section>
+
+  <!-- Leadership Section -->
+<section class="section leadership" id="leadership">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <h2>Leadership Team</h2>
+            <p>Meet our visionary leaders who guide our institution towards excellence</p>
+        </div>
+        <div class="leadership-grid">
+
+            <!-- Principal -->
+            <div class="leader-card animate-on-scroll">
+                <div class="leader-avatar">
+                    <!-- Replace icon with image -->
+                    <img src="gund.png" alt="Mr. GUND" style="width:250px; height:148px; border-radius:50%; object-fit:cover;">
+                </div>
+                <h3>Mr. GUND</h3>
+                <p><strong>Principal</strong></p>
+                <p>"Education is the most powerful weapon which you can use to change the world. At Excellence ITI, we focus on creating skilled professionals who can contribute meaningfully to society and industry."</p>
+                <div style="margin-top: 20px;">
+                    <p><i class="fas fa-graduation-cap"></i> Ph.D. in Mechanical Engineering</p>
+                    <p><i class="fas fa-briefcase"></i> 25+ Years in Technical Education</p>
+                </div>
+            </div>
+
+            <!-- CEO -->
+            <div class="leader-card animate-on-scroll">
+                <div class="leader-avatar">
+                    <!-- Replace icon with image -->
+                    <img src="ceo.jpg" alt="Mrs. Ashtha Puri" style="width:120px; height:120px; border-radius:50%; object-fit:cover;">
+                </div>
+                <h3>Mrs. Ashtha Puri</h3>
+                <p><strong>CEO & Managing Director</strong></p>
+                <p>"Our mission is to bridge the gap between industry requirements and student capabilities through innovative teaching methods and state-of-the-art infrastructure."</p>
+                <div style="margin-top: 20px;">
+                    <p><i class="fas fa-graduation-cap"></i> MBA in Operations Management</p>
+                    <p><i class="fas fa-award"></i> Excellence in Education Award 2023</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+   <!-- Placement Section -->
+<section class="section placement" id="placement">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <h2>Placement Partners</h2>
+            <p>Our students are placed in top companies across various industries</p>
+        </div>
+        <div class="placement-grid">
+            <div class="placement-card animate-on-scroll">
+                <div class="placement-logo">
+                    <img src="TCS.png" alt="TCS Logo">
+                </div>
+                <h4>Tata Consultancy Services</h4>
+                <p>Leading IT services company</p>
+            </div>
+
+            <div class="placement-card animate-on-scroll">
+                <div class="placement-logo">
+                    <img src="mahindra.png" alt="L&T Logo">
+                </div>
+                <h4>mahindra</h4>
+                <p>Engineering & construction</p>
+            </div>
+
+            <div class="placement-card animate-on-scroll">
+                <div class="placement-logo">
+                    <img src="BHEL.png" alt="BHEL Logo">
+                </div>
+                <h4>Bharat Heavy Electricals</h4>
+                <p>Power & industrial equipment</p>
+            </div>
+
+            <div class="placement-card animate-on-scroll">
+                <div class="placement-logo">
+                    <img src="TATA.png" alt="Tata Motors Logo">
+                </div>
+                <h4>Tata Motors</h4>
+                <p>Automotive manufacturing</p>
+            </div>
+			<div class="placement-card animate-on-scroll">
+                <div class="placement-logo">
+                    <img src="TATA.png" alt="Tata Motors Logo">
+                </div>
+                <h4>Tata Motors</h4>
+                <p>Automotive manufacturing</p>
+            </div>
+			<div class="placement-card animate-on-scroll">
+                <div class="placement-logo">
+                    <img src="nissan.png" alt="Tata Motors Logo">
+                </div>
+                <h4>nissan</h4>
+                <p>Automotive manufacturing</p>
+            </div>
+
+            <div class="placement-card animate-on-scroll">
+                <div class="placement-logo">
+                    <img src="suzuki.png" alt="HAL Logo">
+                </div>
+                <h4>suzuki</h4>
+                <p>Aerospace & defense</p>
+            </div>
+
+            <div class="placement-card animate-on-scroll">
+                <div class="placement-logo">
+                    <img src="HAL.png" alt="SAIL Logo">
+                </div>
+                <h4>Steel Authority of India</h4>
+                <p>Steel production & mining</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- News & Events -->
+<section class="section" id="news">
+    <div class="container">
+        <div class="section-header animate-on-scroll">
+            <h2>News & Events</h2>
+            <p>Stay updated with the latest happenings at our institute</p>
+        </div>
+        <div class="news-grid">
+
+            <div class="news-card animate-on-scroll">
+                <div class="news-image">
+                    <img src="event2.png" alt="Annual Skills Competition 2025">
+                </div>
+                <div class="news-content">
+                    <div class="news-date">August 10, 2025</div>
+                    <h3 class="news-title">Annual Skills Competition 2025</h3>
+                    <p>Our students won first prize in the state-level technical skills competition, showcasing excellence in welding and electronics.</p>
+                </div>
+            </div>
+
+            <div class="news-card animate-on-scroll">
+                <div class="news-image">
+                    <img src="event3.png" alt="New Industry Partnership">
+                </div>
+                <div class="news-content">
+                    <div class="news-date">August 5, 2025</div>
+                    <h3 class="news-title">New Industry Partnership</h3>
+                    <p>Excellence ITI signs MoU with leading automotive companies for enhanced placement opportunities and industry exposure.</p>
+                </div>
+            </div>
+			 <div class="news-card animate-on-scroll">
+                <div class="news-image">
+                    <img src="event4.jpeg" alt="New Industry Partnership">
+                </div>
+                <div class="news-content">
+                    <div class="news-date">August 5, 2025</div>
+                    <h3 class="news-title">New Industry Partnership</h3>
+                    <p>Excellence ITI signs MoU with leading automotive companies for enhanced placement opportunities and industry exposure.</p>
+                </div>
+            </div>
+			<div class="news-card animate-on-scroll">
+                <div class="news-image">
+                    <img src="event7.jpeg" alt="New Industry Partnership">
+                </div>
+                <div class="news-content">
+                    <div class="news-date">August 5, 2025</div>
+                    <h3 class="news-title">New Industry Partnership</h3>
+                    <p>Excellence ITI signs MoU with leading automotive companies for enhanced placement opportunities and industry exposure.</p>
+                </div>
+            </div>
+			<div class="news-card animate-on-scroll">
+                <div class="news-image">
+                    <img src="event6.jpeg" alt="New Industry Partnership">
+                </div>
+                <div class="news-content">
+                    <div class="news-date">August 5, 2025</div>
+                    <h3 class="news-title">New Industry Partnership</h3>
+                    <p>Excellence ITI signs MoU with leading automotive companies for enhanced placement opportunities and industry exposure.</p>
+                </div>
+            </div>
+
+            <div class="news-card animate-on-scroll">
+                <div class="news-image">
+                    <img src="event5.png" alt="Admission Open 2025-26">
+                </div>
+                <div class="news-content">
+                    <div class="news-date">July 28, 2025</div>
+                    <h3 class="news-title">Admission Open 2025-26</h3>
+                    <p>Applications are now open for the new academic session. Apply now for various trade courses with modern facilities.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    
+	<!-- Gallery Section --><!-- Gallery Section -->
+<!-- Lightbox -->
+<div id="lightbox">
+  <span id="close">&times;</span>
+  <img id="lightbox-img" src="">
+</div>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-header animate-on-scroll">
+      <h2>Campus Gallery</h2>
+      <p>Take a virtual tour of our modern facilities and campus life</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item animate-on-scroll">
+        <img src="1.png" alt="Modern Laboratory">
+      </div>
+      <div class="gallery-item animate-on-scroll">
+        <img src="2.png" alt="Classroom">
+      </div>
+      <div class="gallery-item animate-on-scroll">
+        <img src="3.png" alt="Computer Lab">
+      </div>
+      <div class="gallery-item animate-on-scroll">
+        <img src="c9.jpeg" alt="Students Group">
+      </div>
+      <div class="gallery-item animate-on-scroll">
+        <img src="5.png" alt="Microscope Work">
+      </div>
+      <div class="gallery-item animate-on-scroll">
+        <img src="c13.jpeg" alt="Workshop">
+      </div>
+      <div class="gallery-item animate-on-scroll">
+        <img src="7.png" alt="Campus Event">
+      </div>
+      <div class="gallery-item animate-on-scroll">
+        <img src="8.png" alt="Library">
+      </div>
+	  <div class="gallery-item animate-on-scroll">
+        <img src="c1.jpeg" alt="Computer Lab">
+      </div>
+	  <div class="gallery-item animate-on-scroll">
+        <img src="c10.jpeg" alt="Computer Lab">
+      </div>
+	  <div class="gallery-item animate-on-scroll">
+        <img src="c14.jpeg" alt="Computer Lab">
+      </div>
+	  <div class="gallery-item animate-on-scroll">
+        <img src="c4.jpeg" alt="Computer Lab">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Student Testimonials</h2>
+                <p>Hear what our successful graduates have to say about their experience</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-item active">
+                    <div class="testimonial-text">
+                        "Excellence ITI provided me with the practical skills and confidence I needed to succeed in the automotive industry. The hands-on training was exceptional."
+                    </div>
+                    <div class="testimonial-author">-  Kishor Gurram, Chavan Motors, Solapur</div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="testimonial-text">
+                        "The faculty at Excellence ITI are not just teachers but mentors who guided me throughout my journey. Now I'm working at a leading electronics company."
+                    </div>
+                    <div class="testimonial-author">- Jamdar, Pune Airport</div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="testimonial-text">
+                        "The welding program here is world-class. The instructors made sure I learned both traditional and modern welding techniques."
+                    </div>
+                    <div class="testimonial-author">Mayur Magrumkhane, Precison Camshafts,Solapur</div>
+                </div>
+            </div>
+            <div class="slider-controls">
+                <span class="slider-dot active" onclick="currentSlide(1)"></span>
+                <span class="slider-dot" onclick="currentSlide(2)"></span>
+                <span class="slider-dot" onclick="currentSlide(3)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us for admissions and inquiries</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+                <div class="animate-on-scroll">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-color);">Contact Information</h3>
+                    <div style="space-y: 15px;">
+                        <p style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary-color);"></i>
+                            <span>Swami Hariharanand ITI, Opp. Orchid College, Tuljapur Road, Solapur Maharashtra 413002<span>
+                        </p>
+                        <p style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <i class="fas fa-phone" style="color: var(--primary-color);"></i>
+                            <span>+91 98765 43210</span>
+                        </p>
+                        <p style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <i class="fas fa-envelope" style="color: var(--primary-color);"></i>
+                            <span>info@excellenceiti.edu.in</span>
+                        </p>
+                        <p style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                            <i class="fas fa-clock" style="color: var(--primary-color);"></i>
+                            <span>Mon - Fri: 8:40 AM - 3:00 PM</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="animate-on-scroll">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-color);">Quick Links</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <a href="#trades" style="color: var(--text-color); text-decoration: none; padding: 5px 0;">Admission Process</a>
+                        <a href="#faculty" style="color: var(--text-color); text-decoration: none; padding: 5px 0;">Fee Structure</a>
+                        <a href="#placement" style="color: var(--text-color); text-decoration: none; padding: 5px 0;">Placement Cell</a>
+                        <a href="#gallery" style="color: var(--text-color); text-decoration: none; padding: 5px 0;">Campus Tour</a>
+                        <a href="#news" style="color: var(--text-color); text-decoration: none; padding: 5px 0;">Downloads</a>
+                        <a href="#contact" style="color: var(--text-color); text-decoration: none; padding: 5px 0;">Career</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Excellence ITI</h3>
+                    <p>Empowering students with technical skills for a bright future. We are committed to providing quality education and practical training.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#" style="color: white; font-size: 1.5em; margin-right: 15px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5em; margin-right: 15px;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5em; margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5em;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#trades">Trades</a></li>
+                        <li><a href="#faculty">Faculty</a></li>
+                        <li><a href="#placement">Placement</a></li>
+                        <li><a href="#news">News & Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Trades Offered</h3>
+                    <ul>
+                        <li><a href="#">DME</a></li>
+                        <li><a href="#">Electrician</a></li>
+                        <li><a href="#">COPA</a></li>
+                        <li><a href="#">PMKVY</a></li>
+                        <li><a href="#">Angira</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>123 Education Street</li>
+                        <li>Tech City, State - 123456</li>
+                        <li>Phone: +91 98765 43210</li>
+                        <li>Email: info@excellenceiti.edu.in</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Excellence ITI. All rights reserved. | Designed with ❤️ for technical education</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Elements -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.classList.add('fade-out');
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Date and Time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('datetime').textContent = now.toLocaleDateString('en-US', options);
+        }
+        
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        // Mobile Menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to Top
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animated Counter
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const increment = target / 100;
+            let current = 0;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current);
+            }, 20);
+        }
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    
+                    // Trigger counter animation for stat numbers
+                    const statNumbers = entry.target.querySelectorAll('.stat-number[data-count]');
+                    statNumbers.forEach(animateCounter);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animate-on-scroll elements
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Testimonial Slider
+        let currentTestimonial = 1;
+        const totalTestimonials = 3;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.testimonial-item');
+            const dots = document.querySelectorAll('.slider-dot');
+            
+            if (n > totalTestimonials) currentTestimonial = 1;
+            if (n < 1) currentTestimonial = totalTestimonials;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slides[currentTestimonial - 1].classList.add('active');
+            dots[currentTestimonial - 1].classList.add('active');
+        }
+
+        function currentSlide(n) {
+            currentTestimonial = n;
+            showSlide(currentTestimonial);
+        }
+
+        function nextSlide() {
+            currentTestimonial++;
+            showSlide(currentTestimonial);
+        }
+
+        // Auto-advance testimonials
+        setInterval(nextSlide, 5000);
+
+        // Student Login Modal (placeholder)
+        document.querySelector('a[href="#student-login"]').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Student Login Portal\n\nThis would typically redirect to a separate login page or open a modal with login form.\n\nFeatures would include:\n- Student ID/Email login\n- Password authentication\n- Dashboard access\n- Grade viewing\n- Assignment submissions');
+        });
+
+        // Header scroll effect
+        let lastScrollY = window.scrollY;
+        
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            
+            if (window.scrollY > 100) {
+                header.style.transform = 'translateY(0)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+            }
+            
+            lastScrollY = window.scrollY;
+        });
+
+        // Gallery click effect
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // Simple alert for demo - in real implementation, this would open a lightbox
+                alert('Gallery Image\n\nThis would typically open a lightbox or modal with the full-size image and navigation between gallery items.');
+            });
+        });
+
+        // Form submission handling (if contact form is added)
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            alert('Thank you for your inquiry!\n\nWe will get back to you within 24 hours.\n\nFor immediate assistance, please call our helpline or use WhatsApp.');
+        }
+		
+
+        // Dynamic greeting based on time
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting = '';
+            
+            if (hour < 12) greeting = 'Good Morning';
+            else if (hour < 17) greeting = 'Good Afternoon';
+            else greeting = 'Good Evening';
+            
+            // You can use this greeting in various places
+            return greeting;
+        }
+
+        // Console welcome message
+        console.log('%c🎓 Welcome to Excellence ITI Website!', 'color: #2563eb; font-size: 16px; font-weight: bold;');
+        console.log('%cBuilt with modern web technologies for the best user experience.', 'color: #666; font-size: 12px;');
+        
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Excellence ITI Website loaded successfully!');
+            
+            // Add any additional initialization code here
+            updateDateTime();
+            
+            // Trigger initial scroll event to set header state
+            window.dispatchEvent(new Event('scroll'));
+        });
+
+        // Error handling for any issues
+        window.addEventListener('error', function(e) {
+            console.error('An error occurred:', e.error);
+        });
+
+        // Performance monitoring (basic)
+        window.addEventListener('load', function() {
+            const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+            console.log(`Page loaded in ${loadTime}ms`);
+        });
+    </script>
+</body>
+</html>
